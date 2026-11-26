@@ -1,0 +1,73 @@
+overview
+
+Personal Finance is a fullstack app I build and own end to end for tracking personal money: income, expenses, savings, and the categories they belong to. It has two parts. Personal Finance API is a REST backend built with Java 21, Spring Boot, PostgreSQL, and Flyway. Personal Finance App is a dashboard built with Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui, and Recharts.
+
+Users register and log in, create their own income, expense, and saving categories, and record transactions against them. Each transaction gets a readable code in the format TRX-yyyyMMdd-NNN. The dashboard opens on the current month, with cards for Total Balance, Total Income, Total Saving, and Total Expense, each showing its percentage change from last month. Below them are a Monthly or Weekly income vs expense chart and the latest transactions with debounced search and a date filter. A separate Transaction page shows the full history with server-side pagination and sorting.
+
+The project is still growing. I am building it into a personal SaaS product that I plan to publish and eventually sell.
+
+Fullstack challenges
+
+1. Each user's data stays private. Every transaction and category belongs to one user, so every query had to be scoped to the logged-in user. A user must never see, edit, or delete someone else's data, even by guessing an ID or transaction code.
+
+2. Reliable financial statistics. The summary cards compare the chosen period with the previous month. The percentage change had to handle a previous month of zero without dividing by zero, round consistently, and never show a negative balance as a negative total. All money is stored and calculated as BigDecimal, never as floating point.
+
+3. Charts with no gaps. The database only returns days that have transactions, but the chart needs a continuous timeline. Days with no activity had to be filled with zero income and zero expense for both the Monthly and the Weekly view.
+
+4. Flexible search, filtering, and sorting. The transaction list combines keyword search on name and description, a date filter, a type filter, several sort options, and pagination. All of these had to work together in one query without a separate method for every combination.
+
+5. Readable, unique transaction codes. Each transaction gets a TRX-yyyyMMdd-NNN code whose number resets every day. The code had to stay unique and be used in URLs in place of the internal database ID.
+
+6. Tests that don't depend on the date. Statistics depend on "today" and "this month", so tests could pass one day and fail the next. The current date had to be controllable in tests, and the tests had to run against a real PostgreSQL database, not an in-memory substitute.
+
+7. A frontend that stays in sync with the backend. The dashboard makes several requests at once (summary, chart, transaction list). Typing in the search box must not trigger a request on every key press, and a slow earlier response must never overwrite the results of a newer search.
+
+8. One API contract for both sides. Backend and frontend had to agree on a single response format and query parameters, so the frontend can handle data, errors, and pagination the same way on every page.
+
+my contributions
+
+I designed and built both repositories on my own, from the requirements document and API contract to the database schema, backend, frontend, and tests.
+
+1. Planning and design. I wrote the requirements, the API contract, and the database design before writing code. I kept them in the repository so they guide the work as features are added.
+
+2. Authentication. I built sign-up and login with BCrypt password hashing and token-based sessions. A custom Spring argument resolver reads the Bearer token and injects the logged-in user into every protected endpoint, so every controller works with the right user without repeating authentication code.
+
+3. Categories and transactions. I built full CRUD for categories and transactions, with request validation and partial updates using PATCH. Transactions are soft-deleted so history isn't lost, and every lookup is scoped to the owner.
+
+4. Search, filtering, sorting, and pagination. I built the transaction list with JPA Specifications, so keyword search, the date filter, the type filter, sort options, and skip/limit pagination combine into a single query. The response includes pagination metadata for the frontend.
+
+5. Statistics endpoints. I built /api/transaction/stat for balance, income, expense, and saving totals with month-over-month percentage change, and /api/transaction/statistic for daily income vs expense data with missing days filled in. Sums are calculated in the database with aggregate queries rather than by loading every transaction into memory.
+
+6. Database and infrastructure. I designed the PostgreSQL schema with indexes on user and category foreign keys, and manage every schema change with versioned Flyway migrations, including seed data for development. PostgreSQL runs through Docker Compose, and there is a Dockerfile for the API. I also configured CORS so the Next.js app can call the API.
+
+7. Automated tests. I wrote 87 integration tests across authentication, categories, transactions, search, sorting, and statistics. They run against a real PostgreSQL database with Testcontainers, and an injectable Clock fixes "today" so statistics tests give the same result every day.
+
+8. Frontend dashboard. I built the Next.js dashboard with summary cards, an income vs expense bar chart in Recharts with Monthly and Weekly views, the latest-transactions table, and a paginated transaction page with sortable columns. The sidebar works on both desktop and mobile.
+
+9. Frontend data layer. I wrote a typed API client and custom hooks (useTransactions, useTransactionStat, useTransactionStatistic). Search input is debounced, and each request can be cancelled with AbortController, so an outdated response can't replace newer results. Loading, refetching, and error states are handled separately, so the UI shows skeletons on first load and keeps old data visible while refetching.
+
+results
+
+1. A working fullstack product. The API and the dashboard work together end to end: a user can sign up, log in, manage categories and transactions, and see their monthly finances in cards and charts.
+
+2. A complete REST API. The API has endpoints for authentication, category CRUD, transaction CRUD with soft delete, search, filtering, sorting and pagination, a financial summary, and chart statistics, all using one response format: { data, message, errors, paging }.
+
+3. Well tested from the start. 87 integration tests run against a real PostgreSQL database with Testcontainers, and the date is fixed in tests, so the results don't change from day to day.
+
+4. Data isolated per user. Every read and write is scoped to the logged-in user on the server, so the frontend can't access another user's data.
+
+5. Accurate money figures. BigDecimal arithmetic, safe percentage calculation when the previous month is zero, and zero-filled chart days mean the dashboard numbers are correct and consistent.
+
+6. A responsive dashboard. Debounced search, cancellable requests, and separate loading states keep the dashboard fast and prevent it from showing outdated results.
+
+7. Ready to grow. Requirements and the API contract are documented, schema changes are versioned with Flyway, and the code is organized in clear layers, so new features can be added without rewriting existing ones. This is the base for the SaaS version.
+
+github
+
+Backend (Personal Finance API): https://github.com/szuryanailham/Personal-Finance-API
+
+Frontend (Personal Finance App): https://github.com/szuryanailham/Personal-Finance-app
+
+note
+
+This project is under active development. I am building it into a personal SaaS product that I plan to publish and commercialize.

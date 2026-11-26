@@ -1,0 +1,19 @@
+/** @type {import('next').NextConfig} */
+
+// Empty for Vercel (served at domain root); GitHub Pages sets it in its workflow.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+const nextConfig = {
+  output: "export",
+  basePath,
+  assetPrefix: basePath,
+  images: {
+    unoptimized: true,
+  },
+  trailingSlash: true,
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
+};
+
+export default nextConfig;

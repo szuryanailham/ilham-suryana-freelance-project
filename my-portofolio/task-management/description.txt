@@ -1,0 +1,72 @@
+overview
+
+Task Management in KantorKu HRIS is designed as a single operational execution layer that turns HR work such as KPI/OKR, performance review, bonus, payroll, and compliance into trackable tasks. Each task has an owner, a priority (P0-P4), start and due dates, and a status (Not Started, In Progress, Blocked, Completed). Tasks are grouped under Projects (Epics) as parent containers and can be viewed in List or Kanban layouts. Supporting features include recurring rules for repetitive work, dependencies between tasks, and Excel import and export. This gives clear accountability, visible progress and blockers, and alignment between individual work and company-wide HR processes.
+
+Access is split by role and scope. Employees view and update their own tasks, managers monitor team tasks with limited bulk updates, and HR/Admin have full access. This is enforced through RBAC with 14 permission patterns (view, create, update, delete, export, import) at either ALL or UNIT scope, applied in both the UI and the API. The main business rules are that a task with unfinished blockers is automatically set to Blocked and can't be changed manually, and that certain status changes (Not Started → In Progress and In Progress → Completed) can require multi-layer approval. All actions, including bulk ones, are recorded in an activity log and trigger notifications to the people involved.
+
+backend challenges
+
+1. Layered RBAC with ALL vs UNIT scope. 14 permission patterns had to be enforced consistently across every endpoint, including list, Kanban, export, import, and bulk actions. UNIT scope meant every query had to be filtered by organizational structure so data never leaked between units.
+
+2. Dependency-driven auto-blocking. A task with unfinished blockers must automatically become Blocked and can't be changed manually. Status changes had to propagate through the dependency graph, so completing a blocker releases the tasks that depend on it. Circular dependencies had to be detected and rejected, and a blocked reason was required.
+
+3. Multi-layer approval on status transitions. Not Started → In Progress and In Progress → Completed can require approval from several layers of approvers. This called for a state machine that handles pending approval, approver order, rejection, and how approval interacts with automatic Blocked status.
+
+4. Recurring tasks. Recurring rules generate repeated tasks through scheduled jobs that must be idempotent, so retries never create duplicates. The jobs also had to handle timezones, month-end dates, and edits to a rule that already has upcoming occurrences.
+
+5. Excel import and export at scale. Every row had to be validated: dates, a valid assignee within the user's scope, priority P0-P4, and an existing project. Errors had to be reported per row, with a clear choice between partial success and a full rollback. Large files were processed asynchronously so requests wouldn't time out, and exports still had to respect RBAC scope.
+
+6. Bulk actions with audit and notifications. A single bulk update can touch hundreds of tasks. Each task still had to pass its own permission, blocker, and approval checks. Every action had to be written to the activity log and trigger notifications, while the operation stayed consistent and fast.
+
+7. Performance and real-time updates. The target was a page load under 5 seconds for 1,000 tasks, with filtering, grouping by project, assignee, or context, and both List and Kanban views. This drove the design of indexes, pagination, and aggregation queries. Status changes also had to reach every client in real time.
+
+8. Extensible data model. The data model covers the Project (Epic) → Task hierarchy and task context (Payroll, Performance, Compliance, etc.). As the execution layer for KPI/OKR, performance review, bonus, and payroll, the schema had to be ready for future task auto-generation from HR workflows and per-employee analytics.
+
+9. Cross-team delivery. As a backend engineer, I agreed API contracts with the Frontend and Mobile teams and aligned test scenarios with QA. The work spanned 6 epics and several releases, so the API had to evolve without breaking existing clients.
+
+my contributions
+
+I was the main backend contributor to ms-task-management, a Go microservice built with Clean Architecture and PostgreSQL. I authored most of its commits from the initial commit in February 2026 through the v0.1.x releases in September 2026.
+
+1. Core task and project APIs. I built the endpoints to create, update, archive, and unarchive tasks and projects. I also built the task list with filtering, sorting, and search, a Kanban view with cursor pagination, task detail, and field-count and stats endpoints whose filters match the task list. Later I merged status update and single-task update into one endpoint.
+
+2. Excel import and export. I built the XLSX template download, import with row-level validation (required fields, dates, priority, reminder, employee code), and bulk save after import. I also built asynchronous export generation. Later I added custom and preset recurring rules to import and enforced Access Management unit scope on templates, import, and export.
+
+3. Dependencies and blocked status. I implemented task dependencies with validation that stops a task from depending on itself. Circular dependencies are detected with a DFS-based check. Blocked status is computed from unfinished blockers across list, Kanban, detail, and bulk updates. I also added replace-mode dependency updates and reciprocal dependency activity logs across projects.
+
+4. Recurring tasks. I implemented recurring rule validation and logic, including custom rules, a two-week default, and automatic day-of-week matching. Recurring tasks are generated through an endpoint called by Google Cloud Scheduler, protected by dedicated scheduler auth middleware. I also added a clearRecurringRule flag and exposed originTaskId so generated tasks can be traced back to their source.
+
+5. Approval workflow integration with ms-approval. I integrated status transitions with multi-layer approval workflows. This covered the workflow list and detail, bulk approve and reject, approver checks (requester manager, manager's manager, and access-role approvers), and a need_my_approver filter. Proposals are cancelled when a task is archived, and editing or archiving is blocked while a task is in_review. If the approver of a layer is the task's own assignee, that layer is skipped automatically, with async retry. A Kafka listener keeps the current approver in sync after each approval or rejection. I also fixed race conditions around resolving the next approver.
+
+6. Activity logs. I added activity logging across project and task creation and updates, bulk updates, archiving (with transaction support), blocked transitions, approvals and rejections, and dependency changes. Logs record old and new values, the resolved actor (admin or employee), and project names.
+
+7. Notifications via ms-notification. I integrated notifications for assignment, status and priority changes, blocked tasks, dependencies, comments, mentions and replies, in-review requests, and approval outcomes. Every pending or role-based approver is notified. Multi-field and bulk changes are combined into a single notification. Payloads were standardized to a data-envelope format with a meta field, following PRD Release 4.
+
+8. Comments. I built comment create, update, delete, and list with nested parent and child replies. Mentions are resolved through integration with ms-employee.
+
+9. Access control. I added the accessguard package to enforce permissions on every action across task, project, comment, and activity-log routes. It fails closed when an enforcement decision is missing. It enforces Access Management unit scope, uses feature codes that match ms-access-management's naming, opens routes to employees on web and mobile, and was rolled out behind Unleash feature flags.
+
+10. Quality and delivery. I handled defect fixing across releases, pull request review feedback, deployments to dev and staging, the Kafka listener capacity fix, and removal of obsolete feature flags.
+
+results
+
+1. Shipped to production. ms-task-management went from its initial commit in February 2026 to tagged releases v0.1.0 (14 September 2026) and v0.1.1 (16 September 2026), delivering the Task Management feature for KantorKu HRIS on web and mobile.
+
+2. Main backend owner. I authored about 1,280 of the service's roughly 1,390 commits and nearly all of its more than 300 merged pull requests, across 6 product epics and several PRD releases.
+
+3. Complete API surface. The service exposes around 35 HTTP routes covering tasks, projects, Kanban, stats, import and export, comments, activity logs, approval workflows, and scheduler-triggered recurring generation, backed by 36 database migrations.
+
+4. Business rules enforced by the backend, not the client. Auto-blocking from dependencies, circular-dependency prevention, multi-layer approval on status transitions, and RBAC with unit scope are all enforced server-side. Web, mobile, bulk actions, and imports therefore follow the same rules.
+
+5. Integrated into the wider platform. The service connects to ms-approval, ms-notification, ms-employee, and ms-access-management, plus Kafka events, Google Cloud Scheduler, and Unleash feature flags. Task Management runs as part of the HRIS ecosystem rather than as a standalone tool.
+
+6. Full traceability. Every create, update, bulk action, archive, approval, and dependency change is written to the activity log with old and new values and the acting user, which gives HR an audit trail for sensitive work such as payroll and compliance.
+
+7. Less notification noise. Changes to several fields and bulk updates are sent as one combined notification instead of one per change, so assignees and approvers are told what they need to act on without being spammed.
+
+8. Safe rollout. Access enforcement and approval consumers were released behind Unleash feature flags and fail closed when a decision is missing, so new permission rules could be turned on gradually without exposing data.
+
+
+
+
+

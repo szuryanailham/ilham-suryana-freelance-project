@@ -1,0 +1,65 @@
+overview
+
+Exit Interview in KantorKu HRIS collects structured feedback from resigning employees as part of the offboarding process. Release 1 (Admin Web) gives HR and admins the setup side. Admins build reusable templates through a step-by-step flow, with general questions for every employee and specific questions targeted by employment status, branch, department, or position. Questions can be paragraph, checkbox, multiple choice, or rating, each with required-answer and required-comment settings, and a template can have up to three configurable reminders and an optional reviewer comment. A template is assigned when an employee is marked as resigned, or later from the employee detail page. Duplicate assignments are blocked, and a banner flags active employees who still have no template. Admins can edit, duplicate, and delete templates with safeguards, then track each employee's progress, review submitted answers, spot overdue interviews, and leave internal comments.
+
+Release 2 (Employee Web) adds a "My Exit Interview" page to Employee Self-Service. Interviews are split into Ongoing and Finished tabs, each showing the resign date, deadline, and current status. Employees answer all questions on a single page with a visible deadline indicator, inline validation, and a per-question reset. They can save a draft and return to it later, or submit a final response after a confirmation step, because a submitted response can't be edited. Submitted interviews move to the Finished tab in read-only mode and are marked Done or Late depending on whether they met the deadline. Together, the two releases give the company a complete, auditable flow for collecting exit feedback without blocking the rest of offboarding.
+
+backend challenges
+
+1. Template snapshots and versioning. Each assigned template is snapshotted so later edits never affect an interview in progress, and editing a template that is in use creates a new version or applies only to future assignments. Four question types each have their own settings, and changing a question's type resets the settings that no longer apply.
+
+2. Targeting specific questions. Specific questions match on employment status, branch, department, and position, using AND logic across dimensions and OR logic within each one. Criteria are evaluated at a fixed point, so a change to an employee's data doesn't change their questions.
+
+3. Reminder and deadline scheduling. Up to three reminders are set relative to the last working day or the resignation date, recalculated if either date changes while the interview is In Progress, and frozen once it is Done. The scheduled jobs are idempotent, so no notification is sent twice.
+
+4. A single status state machine. The two releases described statuses differently, so they were unified into one model (To Do, In Progress, Done, Late) with a deadline-based Late rule.
+
+5. Integrity under concurrency. A database constraint plus an application check prevent duplicate exit interviews, even when two admins assign at the same moment. Submit is idempotent and locks the response as read-only on the server, and setting a new default template unsets the old one in the same transaction.
+
+6. Deletion safeguards and audit trail. A template in active use can't be deleted, one with submission history is soft-deleted, and every assignment or deletion is recorded in an activity log.
+
+7. RBAC and privacy. Unit-scoped permissions limit admins to employees in their own units. Reviewer comments are never returned by the employee API, because exit interview answers are sensitive.
+
+8. Performance and module integration. The Employee List banner count runs on every page load, so it needs indexing or caching. Exit interview data has to stay in sync with the Employee, Offboarding, and notification modules.
+
+
+
+my contributions
+
+I was a backend engineer on Exit Interview in ms-talent-management, a Go service built with Clean Architecture and PostgreSQL that also serves the Assessment and Course modules. I authored about 130 commits there between April and September 2026, most of them on Exit Interview for Admin Web and Employee Web.
+
+1. Employee list and tracking. I built the View per Employee list endpoint with search, filters, and pagination metadata. Status comes from the assessment data rather than hardcoded values, the Ongoing filter covers both To Do and In Progress, and the list can be filtered by template and shows when each interview was submitted. Later I fixed a bug that hid employees whose resignation record had not yet been synced from HRIS. The list, count, and stat queries now start from the assessment, fall back to the assessment's creation date when there is no resign date, and read from both the synced tables and their views so a partial sync never drops a row.
+
+2. Answering flow for employees. I built endpoints to answer a single question and to submit many answers in bulk. Each question type has its own validation: a rating needs exactly one value within its minimum and maximum, and a choice question needs a valid option. Answers are saved in one transaction that moves the interview to In Progress. The interview becomes Finished on final submit, and no answers can be changed after that. Saving a draft skips the required-comment check, which applies only on final submit.
+
+3. Question and answer detail. I built endpoints that return questions together with their answers, one for the employee and one for the admin. I added the is_answer_required and is_comment_required attributes to questions and question templates. I also removed duplicate question rows by replacing direct joins with DISTINCT ON subqueries.
+
+4. Reviewer comments. I built the comment endpoint and added comments to the question list response. Later I split comment submission into separate employee and admin routes. The server now decides whether the caller is a reviewer from the route called, not from an isAdmin flag sent by the client. It also enforces required comments per question and returns the saved comments in the response.
+
+5. Question ordering on assignment. When a template is assigned, its sections and questions are re-sequenced so general questions always come before specific ones while keeping their order within each type. Answers are returned in the template's order.
+
+6. Cancelling a resignation. I built the endpoint that removes an employee's exit interview when their resignation is cancelled. Every exit interview assigned to that employee is reset and soft-deleted in a single transaction, and the employee and company IDs are validated first.
+
+7. Access control. I added an access guard middleware so the exit interview list works for employees and for admins who also have an employee record, which let one endpoint serve both instead of two.
+
+8. Integration with other modules. I added the exit interview ID and template ID to the employee detail response so the Employee module can link to the assigned interview. I also added a template type filter to the template stats. For the grouped-by-label view, I put the filter in the join condition so labels with no matching templates still show up.
+
+9. Quality and delivery. I cleaned up legacy code, including some possible security issues, and wrote component tests and Swagger documentation for the new endpoints. I also fixed defects across releases and deployed to dev and staging.
+
+results
+
+1. Shipped to production. The Exit Interview backend went out in tagged release v0.6.0 of ms-talent-management (23 June 2026), after the Deploy Exit Interview release on 15 June 2026. Fixes and enhancements followed in v0.7.0 through v0.8.0 (July to September 2026), delivering both Release 1 (Admin Web) and Release 2 (Employee Web).
+
+2. Consistent contribution over five months. I authored about 130 commits between April and September 2026, across more than 30 merged pull requests. Around 80 of them were on the Exit Interview flow: the employee list, answers, questions, comments, and resignation handling.
+
+3. Complete employee journey on the backend. The endpoints I built cover the whole employee experience: the Ongoing and Finished lists, question detail with answers, answering one question or many at once, saving a draft, and final submit. Admins can track progress, read answers, and leave reviewer comments.
+
+4. Business rules enforced by the server. Validation for each question type, required answers and comments, the rule that a submitted interview is read-only, and the To Do → In Progress → Finished status flow are all enforced by the backend. The web app can't bypass them.
+
+5. Better security and privacy. Who counts as a reviewer is now decided by the route called, not by a flag sent from the client, so an employee can't submit comments as a reviewer. An access guard limits the list to the right employee or admin.
+
+6. No hidden employees. Employees whose resignation record hadn't synced from HRIS yet no longer disappear from the list, count, and stats. HR can therefore see every employee who has been assigned an exit interview.
+
+7. Correct and stable data. Duplicate question rows are gone, general and specific questions appear in a consistent order, and cancelling a resignation cleanly removes that employee's exit interviews in a single transaction.
+
+8. Tested and documented. I added component tests for assignment, the employee list, employee detail, stats, and comment submission, and documented every new endpoint in Swagger, so the Frontend and QA teams could integrate and test against a clear contract.
