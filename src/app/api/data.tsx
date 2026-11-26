@@ -330,4 +330,45 @@ export const portfolioinfo: Project[] = [
             { label: 'Frontend Repo (App)', href: 'https://github.com/szuryanailham/Personal-Finance-app' },
         ],
     },
+    {
+        image: getImgPath('/images/portfolio/ruang-edit/ruang-edit.png'),
+        alt: 'Halaman utama Ruang Edit pada perangkat seluler',
+        title: 'Ruang Edit — Learning Management System',
+        slug: 'ruang-edit',
+        info: 'Platform belajar desain grafis serta editing foto dan video. Temukan kelas kreatif sesuai minat dan tingkat kemampuanmu.',
+        Class: 'md:mt-0',
+        role: 'Full-stack Developer',
+        duration: 'Proyek e-learning',
+        overview: [
+            'Ruang Edit menghubungkan katalog kelas dengan ruang belajar dalam satu aplikasi web. Pengguna dapat mencari kelas berdasarkan judul atau deskripsi, lalu meninjau silabus, persyaratan, tingkat kesulitan, video pratinjau, dan profil mentor sebelum mendaftar.',
+            'Setelah mendaftar kelas gratis, peserta dapat membuka kembali kelas melalui Kelas Saya dan mengakses materi video serta PDF. Admin mengelola kelas, kategori, materi, mentor, dan pengguna melalui dashboard.',
+        ],
+        techStack: [
+            { name: 'Laravel 12', icon: 'logos:laravel' },
+            { name: 'PHP', icon: 'logos:php' },
+            { name: 'Inertia.js', icon: 'simple-icons:inertia' },
+            { name: 'React', icon: 'logos:react' },
+            { name: 'TypeScript', icon: 'logos:typescript-icon' },
+            { name: 'Tailwind CSS', icon: 'logos:tailwindcss-icon' },
+            { name: 'MySQL', icon: 'logos:mysql-icon' },
+            { name: 'Vite', icon: 'logos:vitejs' },
+            { name: 'Docker Compose', icon: 'logos:docker-icon' },
+        ],
+        challenges: [
+            'Menyediakan informasi yang dibutuhkan calon peserta untuk menilai isi kelas, mengenal mentor, dan memilih tingkat kesulitan yang sesuai sebelum mendaftar.',
+            'Menghubungkan pendaftaran dengan akses materi agar peserta dapat kembali ke kelas yang sudah diambil dan membuka video atau PDF dari satu tempat.',
+        ],
+        contributions: [
+            'Mengembangkan katalog, detail kelas, pendaftaran kelas gratis, serta halaman Kelas Saya dan halaman belajar dengan Laravel, Inertia.js, React, dan TypeScript. Laravel menangani routing, autentikasi, dan logika aplikasi, sementara Inertia.js meneruskan data halaman ke React.',
+            'Menggunakan MySQL untuk menyimpan data kelas, kategori, materi, mentor, pengguna, dan pendaftaran kelas.',
+            'Mengimplementasikan dashboard untuk mengelola kelas, kategori, materi, mentor, dan pengguna. Middleware Laravel membatasi akses dashboard berdasarkan peran pengguna.',
+        ],
+        results: [
+            'Peserta dapat menemukan kelas, meninjau detail, mendaftar gratis, dan mengakses materi video serta PDF dalam satu alur.',
+            'Admin dapat memperbarui katalog dan materi pembelajaran dari satu dashboard.',
+        ],
+        links: [
+            { label: 'Repositori GitHub', href: 'https://github.com/szuryanailham/BISMILLAH-RUANG_EDIT' },
+        ],
+    },
 ]
