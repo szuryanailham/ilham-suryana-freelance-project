@@ -249,7 +249,7 @@ export const portfolioinfo: Project[] = [
     {
         image: getImgPath('/images/portfolio/personal-finance/main.jpg'),
         alt: 'Personal Finance dashboard shown on a laptop mockup',
-        title: 'myartoku',
+        title: 'myartoku — Personal Finance Assistant',
         slug: 'personal-finance',
         info: 'Fullstack Engineer · Java Spring Boot & Next.js, Personal Project',
         Class: 'md:mt-0',
