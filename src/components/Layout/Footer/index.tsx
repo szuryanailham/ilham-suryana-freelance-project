@@ -85,7 +85,7 @@ const Footer: FC = () => {
                 Let's connect
               </span>
               <p className='text-MistyBlue text-base pb-7 text-white/50'>
-                Open to backend engineering roles, especially in banking and fintech.
+                Open to backend and full-stack software engineering roles.
               </p>
               <div className='flex flex-wrap gap-3 sm:justify-start justify-center'>
                 <Link

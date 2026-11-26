@@ -16,24 +16,19 @@ const Hero = () => {
           <div className='flex gap-2 items-center'>
             <span className='w-3 h-3 rounded-full bg-success'></span>
             <span className='font-medium text-midnight_text text-sm dark:text-white/50'>
-              open to backend engineering roles
+              Open to backend and full-stack roles
             </span>
           </div>
           <h1 className='text-midnight_text font-bold dark:text-white text-4xl  md:text-5xl md:leading-[1.15]'>
-            Ilham Suryana — Backend Developer
+            Ilham Suryana — Software Developer
           </h1>
           <p className='text-grey dark:text-white/70 text-xl font-semibold'>
-            Backend developer with 2+ years shipping production features for
-            multi-tenant SaaS platforms — database schema and APIs in Golang,
-            Node.js, and Python, plus frontend experience with React and
-            Next.js.
+            Software developer with 3 years of experience building web applications,
+            REST APIs, and microservices. I’ve shipped features for a multi-tenant HR
+            platform in Go and built Artoku from API to deployment with Spring Boot,
+            PostgreSQL, and Next.js.
           </p>
           <div className='flex flex-wrap items-center gap-4'>
-            <a
-              href='#portfolio'
-              className='py-3 border border-solid border-primary text-primary rounded-md hover:bg-primary hover:text-white transition duration-300 px-8'>
-              View Portfolio
-            </a>
             <Link
               href={WHATSAPP_URL}
               target='_blank'

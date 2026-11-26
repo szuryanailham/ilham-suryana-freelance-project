@@ -7,9 +7,9 @@ import Services from '@/components/Home/Services';
 import Contactform from '@/components/Home/Contact';
 import PortfolioList from '@/components/portfolio/PortfolioList';
 export const metadata: Metadata = {
-  title: "Ilham Suryana | Backend Developer",
+  title: "Ilham Suryana | Software Developer",
   description:
-    "Backend Developer with 2+ years of experience in Golang, Node.js, and Python, also skilled in React and Next.js on the frontend, building production services and multi-tenant SaaS modules.",
+    "Software developer with 3 years of backend and full-stack experience building web applications, REST APIs, and microservices with Go, Java, Node.js, React, and PostgreSQL.",
 };
 
 export default function Home() {

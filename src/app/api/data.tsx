@@ -13,8 +13,8 @@ export const menuItems = [
 export const count = [
     {
         icon: getImgPath("/images/counter/star.svg"),
-        value: "2+",
-        description: "Years of experience building production backend services",
+        value: "3",
+        description: "Years of backend and full-stack development experience",
     },
     {
         icon: getImgPath("/images/counter/admin.svg"),
@@ -28,28 +28,23 @@ export const count = [
     },
 ];
 
-export const Progress = [
-    { title: 'Golang', Progress: 90 },
-    { title: 'Node.js', Progress: 80 },
-    { title: 'Python (Django)', Progress: 80 },
-    { title: 'React', Progress: 75 },
-    { title: 'Next.js', Progress: 75 },
-    { title: 'Java', Progress: 60 },
-    { title: 'REST & gRPC API Design', Progress: 85 },
-    { title: 'Database & System Design', Progress: 85 },
-    { title: 'DevOps & CI/CD (Docker, Git)', Progress: 75 }
+export const skillGroups = [
+    { title: 'Backend', description: 'Go, Java (Spring Boot), Node.js, Laravel, REST APIs, and gRPC' },
+    { title: 'Frontend', description: 'React, Next.js, JavaScript, TypeScript, Tailwind CSS, and Vue.js' },
+    { title: 'Databases', description: 'PostgreSQL, MySQL, MongoDB, and Redis' },
+    { title: 'Deployment', description: 'Linux, VPS management, Docker, and CI/CD' },
 ];
 
 export const Servicebox = [
     {
         icon: getImgPath('/images/services/ux-design-product_1.svg'),
         title: 'Backend API Development',
-        description: 'Designing and shipping secure RESTful & gRPC APIs in Golang, Node.js, and Python, deployed with Docker and Git-based CI/CD for production SaaS platforms.',
+        description: 'Building REST APIs and microservices with Go, Java (Spring Boot), and Node.js, with experience in gRPC, Docker, and CI/CD.',
     },
     {
         icon: getImgPath('/images/services/perfomance-optimization.svg'),
         title: 'Database & System Design',
-        description: 'Modeling normalised PostgreSQL/MySQL/MongoDB schemas and designing system logic for multi-tenant, tenant-isolated platforms.',
+        description: 'Designing relational schemas and workflows for multi-tenant applications, with hands-on experience in PostgreSQL, MySQL, MongoDB, and Redis.',
     },
     {
         icon: getImgPath('/images/services/ux-design-product_2.svg'),
@@ -247,17 +242,17 @@ export const portfolioinfo: Project[] = [
         },
     },
     {
-        image: getImgPath('/images/portfolio/personal-finance/main.jpg'),
-        alt: 'Personal Finance dashboard shown on a laptop mockup',
+        image: getImgPath('/images/portfolio/personal-finance/main.png'),
+        alt: 'MyArtoku personal finance dashboard',
         title: 'myartoku — Personal Finance Assistant',
-        slug: 'personal-finance',
-        info: 'Fullstack Engineer · Java Spring Boot & Next.js, Personal Project',
+        slug: 'myartoku-personal-finance',
+        info: 'Personal finance app for tracking income, expenses, and everyday spending habits.',
         Class: 'md:mt-0',
-        role: 'Solo Fullstack Engineer (Personal Finance API & App)',
-        duration: 'Personal project · In active development',
+        role: 'Founder & Software Engineer',
+        duration: 'Personal project · Live',
         overview: [
-            'Personal Finance is a fullstack app I build and own end to end for tracking personal money: income, expenses, savings, and the categories they belong to. It has two parts. Personal Finance API is a REST backend built with Java 21, Spring Boot, PostgreSQL, and Flyway. Personal Finance App is a dashboard built with Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui, and Recharts.',
-            'Users register and log in, create their own income, expense, and saving categories, and record transactions against them. Each transaction gets a readable code in the format TRX-yyyyMMdd-NNN. The dashboard opens on the current month, with cards for Total Balance, Total Income, Total Saving, and Total Expense, each showing its percentage change from last month. Below them are a Monthly or Weekly income vs expense chart and the latest transactions with debounced search and a date filter. A separate Transaction page shows the full history with server-side pagination and sorting. The project is still growing: I am building it into a personal SaaS product that I plan to publish and eventually sell.',
+            'MyArtoku helps people see where their money goes. Users create an account, record everyday income and expenses with categories and notes, and review those records to understand their spending habits.',
+            'I built the product end to end, from the Java and Spring Boot API to the responsive Next.js dashboard. Users can search their transaction history, compare income and expenses over time, see spending by category, and import transactions using a template. The API scopes access to financial records to the signed-in account.',
         ],
         techStack: [
             { name: 'Java 21', icon: 'logos:java' },
@@ -295,39 +290,38 @@ export const portfolioinfo: Project[] = [
             'Frontend data layer. I wrote a typed API client and custom hooks (useTransactions, useTransactionStat, useTransactionStatistic). Search input is debounced, and each request can be cancelled with AbortController, so an outdated response can\'t replace newer results. Loading, refetching, and error states are handled separately, so the UI shows skeletons on first load and keeps old data visible while refetching.',
         ],
         results: [
-            'A working fullstack product. The API and the dashboard work together end to end: a user can sign up, log in, manage categories and transactions, and see their monthly finances in cards and charts.',
+            'Published MyArtoku with a public product site and a web app where users can sign up, record transactions, and review their finances.',
             'A complete REST API. The API has endpoints for authentication, category CRUD, transaction CRUD with soft delete, search, filtering, sorting and pagination, a financial summary, and chart statistics, all using one response format: { data, message, errors, paging }.',
             'Well tested from the start. 87 integration tests run against a real PostgreSQL database with Testcontainers, and the date is fixed in tests, so the results don\'t change from day to day.',
             'Data isolated per user. Every read and write is scoped to the logged-in user on the server, so the frontend can\'t access another user\'s data.',
             'Accurate money figures. BigDecimal arithmetic, safe percentage calculation when the previous month is zero, and zero-filled chart days mean the dashboard numbers are correct and consistent.',
             'A responsive dashboard. Debounced search, cancellable requests, and separate loading states keep the dashboard fast and prevent it from showing outdated results.',
-            'Ready to grow. Requirements and the API contract are documented, schema changes are versioned with Flyway, and the code is organized in clear layers, so new features can be added without rewriting existing ones. This is the base for the SaaS version.',
         ],
         gallery: [
             {
-                src: getImgPath('/images/portfolio/personal-finance/dashboard.png'),
-                alt: 'Dashboard with Total Balance, Income, Saving, and Expense cards and a daily income vs expense chart',
-                caption: 'Dashboard: summary cards with month-over-month change and a zero-filled income vs expense chart',
+                src: getImgPath('/images/portfolio/personal-finance/fiture-detail-1-artoku.webp'),
+                alt: 'Add Transaction form on mobile',
+                caption: 'Add a transaction with a category, amount, and date.',
             },
             {
-                src: getImgPath('/images/portfolio/personal-finance/filter-period.png'),
-                alt: 'Filter panel with Yearly, Monthly, Weekly, and Custom period options',
-                caption: 'Period filter: Yearly, Monthly, Weekly, or a custom date range for the summary and transactions',
+                src: getImgPath('/images/portfolio/personal-finance/fiture-detail-2.webp'),
+                alt: 'Pie chart of spending by category on mobile',
+                caption: 'See how spending is distributed across categories.',
             },
             {
-                src: getImgPath('/images/portfolio/personal-finance/add-transaction.png'),
-                alt: 'Add Transaction form with title, category, amount, date, and description fields',
-                caption: 'Add Transaction: validated form with category, amount, date, and description',
+                src: getImgPath('/images/portfolio/personal-finance/fiture-detail-3.webp'),
+                alt: 'Monthly income and expense bar chart on mobile',
+                caption: 'Compare income and expenses in the monthly summary.',
             },
             {
-                src: getImgPath('/images/portfolio/personal-finance/manage-categories.png'),
-                alt: 'Add Category dialog with Income, Expense, and Saving types and a category list',
-                caption: 'Categories: per-user Income, Expense, and Saving categories with edit and delete',
+                src: getImgPath('/images/portfolio/personal-finance/fiture-detail-4.webp'),
+                alt: 'Searchable transaction list on mobile',
+                caption: 'Search and review recorded transactions.',
             },
             {
-                src: getImgPath('/images/portfolio/personal-finance/transaction-list.png'),
-                alt: 'Transaction table with TRX codes, sortable columns, search, date filter, and pagination',
-                caption: 'Transaction page: TRX-yyyyMMdd-NNN codes, sortable columns, search, and server-side pagination',
+                src: getImgPath('/images/portfolio/personal-finance/fiture-detail-5.webp'),
+                alt: 'Transaction import instructions on mobile',
+                caption: 'Download the template and upload transactions in bulk.',
             },
         ],
         links: [

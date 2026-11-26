@@ -1,23 +1,8 @@
-'use client'
-import React, { useEffect, useState } from 'react'
 import Image from 'next/image'
-import { Progress as ProgressData } from '@/app/api/data' // Assuming Progress is correctly imported
+import { skillGroups } from '@/app/api/data'
 import { getImgPath } from '@/utils/image'
 
-
-// Define the interface for ProgressItem
-interface ProgressItem {
-  title: string
-  Progress: number
-}
-
-const Progresswork = ({ isColorMode }: { isColorMode: Boolean }) => {
-  const [progressValues, setProgressValues] = useState<ProgressItem[]>([]) // Initialize with ProgressItem[]
-  useEffect(() => {
-    // Fetch progress data or use static data (Progress array)
-    setProgressValues(ProgressData)
-  }, [])
-
+const Progresswork = ({ isColorMode }: { isColorMode: boolean }) => {
   return (
     <section
       className={`scroll-mt-25 ${
@@ -51,34 +36,16 @@ const Progresswork = ({ isColorMode }: { isColorMode: Boolean }) => {
               </span>
             </div>
             <h2 className='pt-9 pb-8 text-midnight_text font-bold dark:text-white text-4xl'>
-              Backend Developer — Golang, Node.js & Python, also skilled in React & Next.js
+              Backend and Full-Stack Development
             </h2>
-            <p className='text-gray dark:text-white/70 text-base font-semibold'>
-              Comfortable with RESTful and gRPC APIs, JWT-based authentication,
-              PostgreSQL/MySQL/MongoDB/Redis, Docker, and Git-based CI/CD
-              workflows, and with building React and Next.js interfaces that
-              consume them, across multi-tenant SaaS products.
-            </p>
-
-            <div className='block mx-auto pt-12'>
-              {progressValues.map((item, index) => (
-                <div
-                  key={index}
-                  className='progress_bar_item flex flex-wrap mb-8'>
-                  <div className='flex-1 w-auto text-sm font-normal text-grey mb-2 dark:text-white/50'>
-                    {item.title}
-                  </div>
-                  <div className='item_value shrink text-sm font-normal text-grey mb-2 dark:text-white/50'>
-                    {item.Progress}%
-                  </div>
-                  <div className='relative h-1 w-full bg-primary/30 rounded-md'>
-                    <div
-                      className='progress absolute left-0 top-0 bottom-0 h-full bg-primary rounded-md duration-100 ease-in-out'
-                      style={{ width: `${item.Progress}%` }}></div>
-                  </div>
+            <dl className='grid gap-5 sm:grid-cols-2'>
+              {skillGroups.map(({ title, description }) => (
+                <div key={title}>
+                  <dt className='font-semibold text-midnight_text dark:text-white'>{title}</dt>
+                  <dd className='mt-1 text-base text-grey dark:text-white/70'>{description}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </div>
       </div>

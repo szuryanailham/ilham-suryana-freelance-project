@@ -18,7 +18,7 @@ const Contactform = () => {
               </span>
             </div>
             <h2 className='sm:text-4xl text-[28px] leading-tight font-bold text-white py-12'>
-              Let’s discuss backend engineering opportunities.
+              Let’s discuss software engineering opportunities.
             </h2>
             <div className='grid grid-cols-6 pb-12 border-b border-dark_border '>
               <div className='col-span-3'>
