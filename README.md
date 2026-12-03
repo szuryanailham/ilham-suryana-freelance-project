@@ -1,47 +1,16 @@
-# Venus Free Next.js Website Template
+# Ilham Suryana Portfolio
 
-#### Preview
+A single-page portfolio built with Next.js, TypeScript, and Tailwind CSS.
 
-- [Demo](https://themewagon.github.io/venus-nextjs/)
+## Development
 
-#### Download
-
-- [Download from ThemeWagon](https://themewagon.com/themes/venus-nextjs/)
-
-## Getting Started
-
-1. Clone Repository
-
-```
-git clone https://github.com/themewagon/venus-nextjs.git
-```
-
-2. Install Dependencies
-
-```
-npm i
-```
-
-3. Run the development server:
-
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-## Author
+Open http://localhost:3000. To generate the production static export, run `npm run build`. The export is written to `out/`. Set `NEXT_PUBLIC_BASE_PATH` at build time when hosting the export under a subdirectory, as the GitHub Pages workflow does.
 
-```
-Design and code is completely written by Getnextjstemplates and development team.
-```
+Experience, projects, and blog placeholders are in `src/components/portfolio/content.ts`. Contact destinations are in `src/components/portfolio/SocialLinks.tsx`.
 
-## License
-
-- Design and Code is Copyright &copy; [codescandy](https://getnextjstemplates.com/)
-- Licensed cover under [MIT]
-- Distributed by [ThemeWagon](https://themewagon.com)
+The visual style is based on the Venus template by [GetNextjsTemplates](https://getnextjstemplates.com/), distributed by [ThemeWagon](https://themewagon.com) under the MIT license.

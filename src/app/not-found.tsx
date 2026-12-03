@@ -1,26 +1,12 @@
-import HeroSub from "@/components/SharedComponent/HeroSub";
-import NotFound from "@/components/NotFound";
-import { Metadata } from "next";
+import Link from 'next/link'
 
-export const metadata: Metadata = {
-  title: "404 Page | Ilham Suryana",
-};
-
-const ErrorPage = () => {
-  const breadcrumbLinks = [
-    { href: "/", text: "Home" },
-    { href: "#", text: "404" },
-  ];
+export default function NotFound() {
   return (
-    <>
-      <HeroSub
-        title="404"
-        description="We Can't Seem to Find The Page You're Looking For."
-        breadcrumbLinks={breadcrumbLinks}
-      />
-      <NotFound />
-    </>
-  );
-};
-
-export default ErrorPage;
+    <main className="page-width py-24">
+      <h1 className="text-4xl font-bold">Page not found</h1>
+      <Link className="mt-5 inline-block font-semibold text-accent hover:underline" href="/">
+        Back to Home
+      </Link>
+    </main>
+  )
+}

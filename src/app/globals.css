@@ -1,141 +1,132 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --spacing-6xl: 75rem;
-  --container-screen-2xl: 83.75rem;
-
-  --shadow-service: 0px 3px 20px 0px #8e9ca90d;
-  --shadow-deatail_shadow: 0px 20px 80px 0px #68758d26;
-  --shadow-dark-md: rgba(145, 158, 171, 0.2) 0px 0px 2px 0px,
-    rgba(145, 158, 171, 0.12) 0px 12px 24px -4px;
-
-  --transition-duration-150: 150ms;
-
-  --spacing-25: 25rem;
-  --spacing-29: 28rem;
-  --spacing-45: 45rem;
-  --spacing-50: 50rem;
-  --spacing-94: 22.5rem;
-  --spacing-120: 120rem;
-  --spacing-6_25: 6.25rem;
-  --spacing-70\%: 70%;
-  --spacing-40\%: 40%;
-  --spacing-30\%: 30%;
-  --spacing-60\%: 60%;
-  --spacing-8_5: 8.5rem;
-  --spacing-3_75: 3.75rem;
-
-  --height-150: 750px;
-  --height-6_25: 6.25rem;
-
-  --leading-extra-loose: 2.5;
-  --leading-2_5: 2.5rem;
-
-  --inset-5\%: 5%;
-  --inset-35\%: 35%;
-
-  --z-index-1: 1;
-  --z-index-2: 2;
-  --z-index-999: 999;
-
   --color-primary: #2f73f2;
-  --color-secondary: #547593;
-  --color-midnight_text: #102d47;
-  --color-grey: #668199;
-  --color-border: #ccd7e1;
-  --color-success: #3cd278;
-  --color-section: #f8fafc;
   --color-darkmode: #081738;
-  --color-darklight: #000f30;
-  --color-dark_border: #224767;
-  --color-Sky-blue-mist: #c0d5fb;
-
-  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
-  --background-image-gradient-conic: conic-gradient(
-    from 180deg at 50% 50%,
-    var(--tw-gradient-stops)
-  );
+  --color-dark-border: #224767;
 }
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
-  }
+@theme inline {
+  --color-surface: var(--surface);
+  --color-section: var(--section);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
 }
 
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
+:root {
+  --surface: #fff;
+  --section: #f8fafc;
+  --ink: #102d47;
+  --muted: #526d85;
+  --accent: #245dc7;
+  --line: #ccd7e1;
 }
 
-body {
-  @apply overflow-x-hidden;
+.dark {
+  --surface: #000f30;
+  --section: #081738;
+  --ink: #fff;
+  --muted: #b5c6d8;
+  --accent: #9cbfff;
+  --line: #224767;
 }
 
 @layer base {
-  section {
-    @apply py-16;
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    @apply bg-surface text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
   }
 }
 
-.margin_top {
-  @apply md:mt-[6.25rem] mt-0;
-}
-/* Slick Slider */
-.slick-slide,
-.portfolio_slide {
-  @apply focus-visible:outline-0!;
-}
-.slick-dots li.slick-active button:before {
-  @apply opacity-100! text-primary! w-4! h-4!;
-}
-.slick-dots li button:before {
-  @apply text-base! text-[#BBC8D5]! opacity-100!;
-}
+@layer components {
+  .page-width {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
 
-.blog-details p,
-.blog-details hr {
-  @apply mb-8;
-}
+  .section-layout {
+    @apply mx-auto grid w-full max-w-6xl gap-7 px-5 py-12 sm:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:py-16;
+  }
 
-.blog-details hr {
-  @apply border-border dark:border-dark_border;
-}
+  .section-heading {
+    @apply text-3xl font-bold tracking-tight;
+  }
 
-.blog-details strong {
-  @apply font-bold dark:text-white;
-}
+  html:has(.mobile-menu[open]) {
+    overflow: hidden;
+  }
 
-.blog-details ul {
-  @apply mb-8 list-inside list-disc space-y-3;
-}
+  .mobile-menu::backdrop {
+    background: rgb(0 15 48 / 55%);
+  }
 
-.blog-details ol {
-  @apply mb-8 list-inside list-decimal space-y-3;
-}
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu {
+      translate: 100% 0;
+      transition: translate 250ms ease, display 250ms allow-discrete, overlay 250ms allow-discrete;
+    }
 
-.blog-details h1 {
-  @apply mb-8 text-3xl font-bold text-midnight_text dark:text-white sm:text-4xl md:text-[40px] md:leading-[1.28];
-}
+    .mobile-menu[open] {
+      translate: 0;
+    }
 
-.blog-details h2 {
-  @apply mb-8 text-2xl font-bold text-midnight_text dark:text-white sm:text-3xl md:text-[35px] md:leading-[1.28];
-}
+    .mobile-menu::backdrop {
+      opacity: 0;
+      transition: opacity 250ms ease, display 250ms allow-discrete, overlay 250ms allow-discrete;
+    }
 
-.blog-details h3 {
-  @apply mb-6 text-2xl font-bold dark:text-white sm:text-[28px] sm:leading-[40px];
+    .mobile-menu[open]::backdrop {
+      opacity: 1;
+    }
+
+    @starting-style {
+      .mobile-menu[open] {
+        translate: 100% 0;
+      }
+
+      .mobile-menu[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+      .animated-disclosure {
+        interpolate-size: allow-keywords;
+      }
+
+      .animated-disclosure::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size 200ms ease, content-visibility 200ms allow-discrete;
+      }
+
+      .animated-disclosure[open]::details-content {
+        block-size: auto;
+      }
+    }
+  }
+
+  .footer-theme {
+    --accent: #9cbfff;
+  }
+
 }
