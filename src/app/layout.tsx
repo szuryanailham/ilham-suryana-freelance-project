@@ -3,7 +3,7 @@ import localFont from 'next/font/local'
 import { ThemeProvider } from 'next-themes'
 import Header from '@/components/Layout/Header'
 import Footer from '@/components/Layout/Footer'
-import { introduction, name, portrait, specialty } from '@/components/portfolio/content'
+import { homeDescription, name, portrait, siteUrl, specialty } from '@/components/portfolio/content'
 import './globals.css'
 
 const inter = localFont({
@@ -12,18 +12,17 @@ const inter = localFont({
   display: 'swap',
 })
 const title = `${name} | ${specialty}`
-const siteUrl = new URL('https://ilham-suryana-portofolio.vercel.app/')
 
 export const metadata: Metadata = {
-  metadataBase: siteUrl,
+  metadataBase: new URL(siteUrl),
   title,
-  description: introduction,
+  description: homeDescription,
   alternates: { canonical: siteUrl },
   openGraph: {
     type: 'website',
     url: siteUrl,
     title,
-    description: introduction,
+    description: homeDescription,
     images: [{ url: new URL(portrait, siteUrl), width: 880, height: 880, alt: name }],
   },
 }

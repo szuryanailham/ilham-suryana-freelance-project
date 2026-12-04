@@ -69,6 +69,28 @@
     @apply text-3xl font-bold tracking-tight;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .content-entrance {
+      animation: content-entrance 360ms ease-out backwards;
+    }
+
+    .portrait-entrance {
+      animation-delay: 80ms;
+    }
+
+    @keyframes content-entrance {
+      from {
+        opacity: 0.72;
+        translate: 0 10px;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+  }
+
   html:has(.mobile-menu[open]) {
     overflow: hidden;
   }

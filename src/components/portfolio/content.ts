@@ -1,7 +1,16 @@
+export const siteUrl = 'https://www.ilhamsuryana.my.id/'
 export const name = 'Ilham Suryana'
-export const specialty = 'Freelance Web Development & AI Automation'
+export const whatsappUrl = 'https://wa.me/6285853438903'
+
+export function getProjectInquiryUrl(topic = 'proyek saya') {
+  const message = `Halo Kak Ilham, saya melihat portofolio Kakak dan ingin berdiskusi tentang ${topic}. Apakah Kakak sedang menerima proyek baru? Kalau iya, informasi apa yang perlu saya siapkan untuk memulai diskusi?`
+  return `${whatsappUrl}?text=${encodeURIComponent(message)}`
+}
+export const specialty = 'Freelance Web Developer & AI Automation'
+export const homeDescription =
+  'Ilham Suryana builds business websites and custom web apps and helps teams automate repetitive work with AI. Explore selected projects and get in touch.'
 export const introduction =
-  'I build websites and web apps for businesses and help them automate repetitive work with AI. I bring 3 years of software development experience, including building and deploying Artoku, a personal finance app.'
+  'I build business websites and custom web apps, and I help teams automate repetitive work with AI. My work includes Artoku, a personal finance app I built and deployed, and backend development for KantorKu HRIS.'
 export const portrait = '/images/hero-profile/ilham-suryana.webp'
 
 interface Experience {
@@ -46,42 +55,21 @@ export const projects = [
     name: 'KantorKu HRIS — Task Management & Exit Interview',
     image: '/images/project/kantorku.png',
     stack: 'Go · PostgreSQL',
-    description: 'Two modules for a multi-tenant HR platform. Task Management supports task assignment, approvals, and Kanban tracking. Exit Interview lets HR teams collect and review employee feedback during offboarding.',
+    description: 'I developed backend features for two modules in KantorKu HRIS. Task Management helps teams assign work, track progress on a Kanban board, and manage approvals. Exit Interview helps HR teams collect and review feedback during offboarding.',
     href: 'https://hris.kantorku.id/',
   },
   {
     name: 'myartoku — Personal Finance Assistant',
     image: '/images/project/artoku.png',
     stack: 'Spring Boot · Next.js',
-    description: 'A personal finance app for recording income and expenses, tracking savings, and reviewing spending by category.',
+    description: 'I designed and built the API and dashboard for a personal finance app. Users can record income and expenses, track savings, and review their spending by category.',
     href: 'https://www.myartoku.com/',
   },
   {
     name: 'Cahaya Waskitha Transport',
     image: '/images/project/cahaya-waskitha/cover.webp',
     stack: 'Car Rental & Tour Website',
-    description: 'A website for car rentals and tour packages in Yogyakarta. Visitors can browse available services and contact CW Transport to book.',
+    description: 'A business website where travelers can explore car rentals and tour packages in Yogyakarta and contact CW Transport to discuss a booking.',
     href: 'https://www.cahayawaskithajogja.com/',
-  },
-]
-
-export const posts = [
-  {
-    slug: 'getting-started-with-ai-automation',
-    title: 'Getting Started with AI Automation',
-    image: '/images/blog/blog_4.jpg',
-    date: '2026-11-18',
-    category: 'AI Automation',
-    excerpt: 'Start with one repetitive task and build a workflow you can measure and improve.',
-    body: 'Pick a task with clear inputs and a predictable output, such as sorting incoming requests. Try the workflow on past examples, check the results by hand, and route low-confidence cases to a person for review. Track time saved and review effort together.',
-  },
-  {
-    slug: 'building-scalable-backend-applications',
-    title: 'Building Scalable Backend Applications',
-    image: '/images/blog/blog_5.jpg',
-    date: '2026-11-04',
-    category: 'Backend Development',
-    excerpt: 'Measure how your backend behaves under load before changing its architecture.',
-    body: 'Start by measuring latency and error rates for your busiest endpoints. If database queries dominate response time, inspect query plans and verify the effect of any index changes with a load test. Move slow work to a queue when callers can get their results asynchronously.',
   },
 ]

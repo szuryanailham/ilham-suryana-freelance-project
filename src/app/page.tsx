@@ -4,21 +4,28 @@ import chevronDown from '@iconify/icons-ion/chevron-down'
 import externalLink from '@iconify/icons-ion/open-outline'
 import Icon from '@/components/portfolio/Icon'
 import PostMetadata from '@/components/portfolio/PostMetadata'
+import SectionEntrances from '@/components/portfolio/SectionEntrances'
 import SocialLinks from '@/components/portfolio/SocialLinks'
-import { experience, introduction, name, portrait, posts, projects, specialty } from '@/components/portfolio/content'
+import { experience, getProjectInquiryUrl, introduction, name, portrait, projects, specialty } from '@/components/portfolio/content'
+import { getPostSummaries } from '@/components/portfolio/posts'
 import { getImgPath } from '@/utils/image'
 
 export default function Home() {
+  const posts = getPostSummaries().slice(0, 2)
+
   return (
     <main>
       <section id="home" aria-labelledby="intro-heading" className="bg-surface">
         <div className="page-width grid items-center gap-10 py-14 md:grid-cols-[1fr_0.8fr] md:gap-14 md:py-20 lg:py-24">
-          <div>
+          <div className="content-entrance">
             <h1 id="intro-heading" className="text-5xl leading-tight font-bold tracking-tight sm:text-6xl lg:text-7xl">
               {name}
             </h1>
             <p className="mt-3 text-xl font-semibold text-accent sm:text-2xl">{specialty}</p>
             <p className="mt-5 mb-7 max-w-md text-lg leading-relaxed text-muted">{introduction}</p>
+            <a href={getProjectInquiryUrl()} className="mb-4 inline-flex min-h-11 items-center rounded-lg border border-current/20 px-4 font-semibold text-accent hover:underline">
+              Discuss Your Project
+            </a>
             <SocialLinks />
           </div>
           <Image
@@ -28,13 +35,13 @@ export default function Home() {
             height={880}
             priority
             sizes="(min-width: 768px) 440px, (min-width: 480px) 384px, calc(100vw - 40px)"
-            className="aspect-square w-full max-w-96 rounded-3xl object-cover md:max-w-[440px] md:justify-self-end"
+            className="content-entrance portrait-entrance aspect-square w-full max-w-96 rounded-3xl object-cover md:max-w-[440px] md:justify-self-end"
           />
         </div>
       </section>
 
       <section id="experience" aria-labelledby="experience-heading" className="bg-section">
-        <div className="section-layout">
+        <div data-section-entrance className="section-layout">
           <h2 id="experience-heading" className="section-heading">Experience</h2>
           <ol className="border-s border-line">
             {experience.map(({ role, company, period, description }) => (
@@ -62,7 +69,7 @@ export default function Home() {
       </section>
 
       <section id="projects" aria-labelledby="projects-heading" className="bg-surface">
-        <div className="section-layout">
+        <div data-section-entrance className="section-layout">
           <h2 id="projects-heading" className="section-heading">Selected Projects</h2>
           <ul className="grid gap-5 sm:grid-cols-2">
             {projects.map(({ name, image, stack, description, href }) => (
@@ -103,8 +110,11 @@ export default function Home() {
       </section>
 
       <section id="blog" aria-labelledby="blog-heading" className="bg-section">
-        <div className="section-layout">
-          <h2 id="blog-heading" className="section-heading">Blog</h2>
+        <div data-section-entrance className="section-layout">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 id="blog-heading" className="section-heading">Blog</h2>
+            <Link href="/blog/" className="text-sm font-semibold text-accent hover:underline">View All Articles</Link>
+          </div>
           <div className="grid gap-8 sm:grid-cols-2">
             {posts.map(({ slug, title, image, date, category, excerpt }) => (
               <article key={slug}>
@@ -122,7 +132,7 @@ export default function Home() {
                   <h3 className="mt-2 text-lg font-semibold group-hover:text-accent">{title}</h3>
                   <p className="mt-2 line-clamp-2 leading-relaxed text-muted">{excerpt}</p>
                   <span className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-accent group-hover:underline">
-                    Read More
+                    Read Article
                   </span>
                 </Link>
               </article>
@@ -131,12 +141,27 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="contact" aria-labelledby="contact-heading" className="footer-theme bg-darkmode text-white">
-        <div className="section-layout items-center">
-          <h2 id="contact-heading" className="section-heading">Contact</h2>
-          <SocialLinks showLabels />
+      <section id="contact" aria-labelledby="contact-heading" className="bg-surface">
+        <div data-section-entrance className="page-width py-12 sm:py-16">
+          <div className="footer-theme flex flex-col gap-6 rounded-3xl bg-darkmode p-6 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-xl">
+              <h2 id="contact-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+                Let’s Discuss Your Project
+              </h2>
+              <p className="mt-3 leading-relaxed text-white/80">
+                Tell me what you want to build or which workflow you want to automate. Reach out by email or WhatsApp to discuss your project.
+              </p>
+            </div>
+            <a
+              href={getProjectInquiryUrl()}
+              className="inline-flex min-h-11 w-fit shrink-0 items-center justify-center rounded-lg bg-white px-5 py-3 font-semibold text-slate-900 hover:bg-slate-100"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
         </div>
       </section>
+      <SectionEntrances />
     </main>
   )
 }

@@ -11,7 +11,7 @@ const navigation = [
   ['Home', '#home'],
   ['Experience', '#experience'],
   ['Projects', '#projects'],
-  ['Blog', '#blog'],
+  ['Blog', 'blog/'],
   ['Contact', '#contact'],
 ]
 

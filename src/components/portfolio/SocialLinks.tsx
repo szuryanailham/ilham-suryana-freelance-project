@@ -3,12 +3,13 @@ import linkedin from '@iconify/icons-ion/logo-linkedin'
 import mail from '@iconify/icons-ion/mail-outline'
 import whatsapp from '@iconify/icons-ion/logo-whatsapp'
 import Icon from './Icon'
+import { whatsappUrl } from './content'
 
 const links = [
   { label: 'GitHub', href: 'https://github.com/szuryanailham', icon: github },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ilhamsuryana/', icon: linkedin },
   { label: 'Email', href: 'mailto:szuryanailham090102@gmail.com', icon: mail },
-  { label: 'WhatsApp', href: 'https://wa.me/6285853438903', icon: whatsapp },
+  { label: 'WhatsApp', href: whatsappUrl, icon: whatsapp },
 ]
 
 export default function SocialLinks({ showLabels = false }: { showLabels?: boolean }) {
