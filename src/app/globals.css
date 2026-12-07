@@ -18,12 +18,19 @@
 }
 
 :root {
+  --header-height: 4.3125rem;
   --surface: #fff;
   --section: #f8fafc;
   --ink: #102d47;
   --muted: #526d85;
   --accent: #245dc7;
   --line: #ccd7e1;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --header-height: 4.8125rem;
+  }
 }
 
 .dark {
@@ -69,13 +76,37 @@
     @apply text-3xl font-bold tracking-tight;
   }
 
+  .site-header-content {
+    height: calc(var(--header-height) - 1px);
+  }
+
+  .home-hero {
+    min-height: calc(100svh - var(--header-height));
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .content-entrance {
       animation: content-entrance 360ms ease-out backwards;
     }
 
-    .portrait-entrance {
+    .hero-entrance {
+      animation: hero-entrance 520ms ease-out backwards;
+    }
+
+    .hero-entrance-left {
+      --hero-offset: -3rem;
+    }
+
+    .hero-entrance-right {
+      --hero-offset: 3rem;
       animation-delay: 80ms;
+    }
+
+    @keyframes hero-entrance {
+      from {
+        opacity: 0.65;
+        translate: var(--hero-offset) 0;
+      }
     }
 
     @keyframes content-entrance {

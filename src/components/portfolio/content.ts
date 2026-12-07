@@ -8,9 +8,7 @@ export function getProjectInquiryUrl(topic = 'proyek saya') {
 }
 export const specialty = 'Freelance Web Developer & AI Automation'
 export const homeDescription =
-  'Ilham Suryana builds business websites and custom web apps and helps teams automate repetitive work with AI. Explore selected projects and get in touch.'
-export const introduction =
-  'I build business websites and custom web apps, and I help teams automate repetitive work with AI. My work includes Artoku, a personal finance app I built and deployed, and backend development for KantorKu HRIS.'
+  'Saya Ilham Suryana, freelance web developer. Saya membantu pemilik usaha membuat website yang memudahkan calon pelanggan mengenal dan menghubungi bisnis Anda.'
 export const portrait = '/images/hero-profile/ilham-suryana.webp'
 
 interface Experience {
