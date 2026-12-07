@@ -6,7 +6,7 @@ import Icon from '@/components/portfolio/Icon'
 import PostMetadata from '@/components/portfolio/PostMetadata'
 import SectionEntrances from '@/components/portfolio/SectionEntrances'
 import SocialLinks from '@/components/portfolio/SocialLinks'
-import { experience, getProjectInquiryUrl, introduction, name, portrait, projects, specialty } from '@/components/portfolio/content'
+import { experience, getProjectInquiryUrl, homeDescription, name, portrait, projects } from '@/components/portfolio/content'
 import { getPostSummaries } from '@/components/portfolio/posts'
 import { getImgPath } from '@/utils/image'
 
@@ -15,16 +15,16 @@ export default function Home() {
 
   return (
     <main>
-      <section id="home" aria-labelledby="intro-heading" className="bg-surface">
-        <div className="page-width grid items-center gap-10 py-14 md:grid-cols-[1fr_0.8fr] md:gap-14 md:py-20 lg:py-24">
-          <div className="content-entrance">
+      <section id="home" lang="id" aria-labelledby="intro-heading" className="home-hero grid overflow-x-clip bg-surface">
+        <div className="page-width grid content-center items-center gap-8 py-8 md:grid-cols-[1fr_0.8fr] md:gap-14 md:py-12">
+          <div className="hero-entrance hero-entrance-left">
             <h1 id="intro-heading" className="text-5xl leading-tight font-bold tracking-tight sm:text-6xl lg:text-7xl">
               {name}
+              <span className="mt-3 block text-xl font-semibold tracking-normal text-accent sm:text-2xl">Freelance Web Developer</span>
             </h1>
-            <p className="mt-3 text-xl font-semibold text-accent sm:text-2xl">{specialty}</p>
-            <p className="mt-5 mb-7 max-w-md text-lg leading-relaxed text-muted">{introduction}</p>
-            <a href={getProjectInquiryUrl()} className="mb-4 inline-flex min-h-11 items-center rounded-lg border border-current/20 px-4 font-semibold text-accent hover:underline">
-              Discuss Your Project
+            <p className="mt-5 mb-6 max-w-lg leading-relaxed text-muted sm:text-lg">{homeDescription}</p>
+            <a href={getProjectInquiryUrl('pembuatan website untuk bisnis saya')} className="mb-8 inline-flex min-h-11 items-center rounded-lg bg-green-700 px-4 font-semibold text-white hover:bg-green-800">
+              Konsultasi via WhatsApp
             </a>
             <SocialLinks />
           </div>
@@ -34,8 +34,8 @@ export default function Home() {
             width={880}
             height={880}
             priority
-            sizes="(min-width: 768px) 440px, (min-width: 480px) 384px, calc(100vw - 40px)"
-            className="content-entrance portrait-entrance aspect-square w-full max-w-96 rounded-3xl object-cover md:max-w-[440px] md:justify-self-end"
+            sizes="(min-width: 768px) 440px, 240px"
+            className="hero-entrance hero-entrance-right aspect-square w-full max-w-60 justify-self-center rounded-3xl object-cover md:max-w-[440px] md:justify-self-end"
           />
         </div>
       </section>
@@ -71,41 +71,67 @@ export default function Home() {
       <section id="projects" aria-labelledby="projects-heading" className="bg-surface">
         <div data-section-entrance className="section-layout">
           <h2 id="projects-heading" className="section-heading">Selected Projects</h2>
-          <ul className="grid gap-5 sm:grid-cols-2">
-            {projects.map(({ name, image, stack, description, href }) => (
-              <li key={name} className="flex flex-col rounded-xl border border-line hover:border-accent">
-                <a href={href} className="group flex flex-1 flex-col rounded-t-xl">
-                  <div className="relative aspect-video overflow-hidden rounded-t-xl border-b border-line bg-section">
-                    <Image
-                      src={getImgPath(image)}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1152px) 348px, (min-width: 768px) 32vw, (min-width: 640px) 45vw, calc(100vw - 40px)"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <div className="flex flex-1 items-start justify-between gap-3 p-4">
-                    <div>
-                      <h3 className="font-semibold group-hover:text-accent">{name}</h3>
-                      <p className="mt-1 text-sm text-muted">{stack}</p>
+          <div className="grid gap-5">
+            <ul className="grid gap-5 sm:grid-cols-2">
+              {projects.map(({ name, image, stack, description, href }) => (
+                <li key={name} className="flex flex-col rounded-xl border border-line hover:border-accent">
+                  <a href={href} className="group flex flex-1 flex-col rounded-t-xl">
+                    <div className="relative aspect-video overflow-hidden rounded-t-xl border-b border-line bg-section">
+                      <Image
+                        src={getImgPath(image)}
+                        alt=""
+                        fill
+                        sizes="(min-width: 1152px) 348px, (min-width: 768px) 32vw, (min-width: 640px) 45vw, calc(100vw - 40px)"
+                        className="object-cover object-top"
+                      />
                     </div>
-                    <span className="text-muted group-hover:text-accent">
-                      <Icon icon={externalLink} />
-                    </span>
-                  </div>
-                </a>
-                <details name="projects" className="animated-disclosure group border-t border-line">
-                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-b-xl px-4 text-sm font-medium text-muted hover:text-accent [&::-webkit-details-marker]:hidden">
-                    <span>About this project<span className="sr-only">: {name}</span></span>
-                    <span className="shrink-0 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200">
-                      <Icon icon={chevronDown} />
-                    </span>
-                  </summary>
-                  <p className="px-4 pb-4 text-sm leading-relaxed text-muted">{description}</p>
-                </details>
-              </li>
-            ))}
-          </ul>
+                    <div className="flex flex-1 items-start justify-between gap-3 p-4">
+                      <div>
+                        <h3 className="font-semibold group-hover:text-accent">{name}</h3>
+                        <p className="mt-1 text-sm text-muted">{stack}</p>
+                      </div>
+                      <span className="text-muted group-hover:text-accent">
+                        <Icon icon={externalLink} />
+                      </span>
+                    </div>
+                  </a>
+                  <details name="projects" className="animated-disclosure group border-t border-line">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-b-xl px-4 text-sm font-medium text-muted hover:text-accent [&::-webkit-details-marker]:hidden">
+                      <span>About this project<span className="sr-only">: {name}</span></span>
+                      <span className="shrink-0 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200">
+                        <Icon icon={chevronDown} />
+                      </span>
+                    </summary>
+                    <p className="px-4 pb-4 text-sm leading-relaxed text-muted">{description}</p>
+                  </details>
+                </li>
+              ))}
+            </ul>
+            <details className="group">
+              <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg border border-line px-4 font-semibold text-accent hover:border-accent [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">See More Projects</span>
+                <span className="hidden group-open:inline">Show Fewer Projects</span>
+                <span className="group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200">
+                  <Icon icon={chevronDown} />
+                </span>
+              </summary>
+              <article className="mt-5 overflow-hidden rounded-xl border border-line sm:max-w-[calc(50%_-_0.625rem)]">
+                <div className="relative aspect-video overflow-hidden border-b border-line bg-section">
+                  <Image
+                    src={getImgPath('/images/project/ruang-edit/cover.webp')}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1152px) 348px, (min-width: 768px) 32vw, (min-width: 640px) 45vw, calc(100vw - 40px)"
+                    className="object-cover object-top"
+                  />
+                </div>
+                <div className="p-4">
+                  <h3 className="font-semibold">Ruang Edit</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">I worked with the founder to build a learning management system for editing classes.</p>
+                </div>
+              </article>
+            </details>
+          </div>
         </div>
       </section>
 

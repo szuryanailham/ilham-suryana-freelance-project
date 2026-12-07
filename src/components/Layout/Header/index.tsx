@@ -55,7 +55,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-10 border-b border-line bg-surface">
-      <div className="page-width grid grid-cols-[1fr_auto] items-center gap-x-5 py-3 md:grid-cols-[1fr_auto_1fr] md:py-4">
+      <div className="page-width site-header-content grid grid-cols-[1fr_auto] items-center gap-x-5 md:grid-cols-[1fr_auto_1fr]">
         <Link href="/#home" className="w-fit text-2xl font-bold tracking-tight">Suryana</Link>
         <nav aria-label="Main navigation" className="hidden md:block">
           <NavigationLinks />

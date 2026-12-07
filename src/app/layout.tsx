@@ -3,7 +3,7 @@ import localFont from 'next/font/local'
 import { ThemeProvider } from 'next-themes'
 import Header from '@/components/Layout/Header'
 import Footer from '@/components/Layout/Footer'
-import { homeDescription, name, portrait, siteUrl, specialty } from '@/components/portfolio/content'
+import { homeDescription, name, portrait, siteUrl } from '@/components/portfolio/content'
 import './globals.css'
 
 const inter = localFont({
@@ -11,7 +11,7 @@ const inter = localFont({
   weight: '100 900',
   display: 'swap',
 })
-const title = `${name} | ${specialty}`
+const title = `${name} | Freelance Web Developer`
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
